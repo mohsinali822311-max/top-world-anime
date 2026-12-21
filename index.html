@@ -1,252 +1,293 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Top World Anime</title>
-
-<style>
-* { box-sizing: border-box; }
-.poster-img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 9px;
-}
-
-
-body {
-  margin: 0;
-  background: #100b1d;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  background: #211438;
-  padding: 20px;
-  text-align: center;
-}
-
-header h1 {
-  color: #c59aff;
-  margin: 0;
-}
-
-nav {
-  background: #30204a;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 12px;
-}
-
-.hero {
-  padding: 55px 15px;
-  text-align: center;
-  background: linear-gradient(135deg,#28134b,#111827);
-}
-
-.hero h2 {
-  font-size: 34px;
-  color: #d1aaff;
-}
-
-.search {
-  text-align: center;
-  padding: 25px 10px;
-}
-
-input {
-  width: 85%;
-  max-width: 450px;
-  padding: 13px;
-  border-radius: 20px;
-  border: none;
-  font-size: 16px;
-}
-
-h2.section-title {
-  text-align: center;
-  color: #c59aff;
-}
-
-.anime-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  padding: 20px;
-}
-
-.card {
-  background: #261b39;
-  width: 220px;
-  border-radius: 12px;
-  padding: 12px;
-  text-align: center;
-}
-
-.poster {
-  height: 260px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 25px;
-  font-weight: bold;
-  background: linear-gradient(145deg,#7036a8,#192b62);
-}
-
-.card h3 {
-  color: #d3b5ff;
-}
-
-button {
-  background: #884ee0;
-  color: white;
-  border: none;
-  padding: 11px 18px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.video {
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 10px;
-}
-
-.video iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: none;
-  border-radius: 12px;
-}
-
-footer {
-  background: #211438;
-  text-align: center;
-  padding: 25px;
-  margin-top: 35px;
-}
-
-@media(max-width:500px) {
-  nav a { margin: 5px; font-size: 13px; }
-  .card { width: 85%; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b1d">
+  <title>Top World Anime | Your Ultimate Anime World</title>
+  <style>
+    :root {
+      --bg: #0d0917;
+      --panel: #1b1429;
+      --panel-2: #251a39;
+      --purple: #a66bff;
+      --pink: #ee8bff;
+      --text: #f7f2ff;
+      --muted: #c2b6d4;
+      --line: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text);
+      background: radial-gradient(circle at 15% 0%, #281345 0, transparent 35%), var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; }
+    .site-header {
+      padding: 26px 18px 22px; text-align: center;
+      background: linear-gradient(120deg, #211238, #32164c 55%, #17152e);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { margin: 0; color: #d3a5ff; font-size: clamp(27px, 5vw, 42px); letter-spacing: 1.5px; }
+    .tagline { margin: 9px 0 0; color: #e8dafa; }
+    nav {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+      padding: 13px 10px; background: rgba(39,27,58,.95);
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav a {
+      text-decoration: none; padding: 9px 15px; border-radius: 20px;
+      color: #eee2ff; font-size: 14px; transition: .2s;
+    }
+    nav a:hover { background: #7040a5; }
+    .hero {
+      text-align: center; padding: 68px 18px 58px;
+      background: linear-gradient(120deg, rgba(63,25,103,.8), rgba(16,24,49,.92));
+    }
+    .hero h2 { margin: 0 0 12px; color: #ddb7ff; font-size: clamp(27px, 5vw, 40px); }
+    .hero p { margin: 0 auto 22px; max-width: 650px; color: #eee6f8; line-height: 1.7; }
+    .primary-link, button {
+      display: inline-block; border: 0; border-radius: 9px; padding: 11px 17px;
+      background: linear-gradient(135deg, #a34fff, #7138c6); color: white;
+      font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, filter .2s;
+    }
+    button:hover, .primary-link:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    main { width: min(1160px, 100%); margin: auto; padding: 0 18px 35px; }
+    .search-area { text-align: center; padding: 28px 10px 12px; }
+    .search-area input {
+      width: min(100%, 520px); padding: 15px 19px; border: 1px solid #57436f;
+      border-radius: 28px; outline: none; font-size: 16px; background: #fdfaff; color: #21152e;
+    }
+    .search-area input:focus { box-shadow: 0 0 0 4px rgba(166,107,255,.22); }
+    .section-title { text-align: center; color: #d6aaff; margin: 28px 0 18px; font-size: 27px; }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 22px; }
+    .filters button { background: #302342; border: 1px solid #5c4676; padding: 9px 15px; }
+    .filters button.active { background: #864bd0; border-color: #c69aff; }
+    .anime-container {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; padding: 4px 0 20px;
+    }
+    .card {
+      overflow: hidden; background: linear-gradient(160deg, #2a1d3e, #171222);
+      border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+      text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: #9e6bd2; }
+    .poster-img {
+      display: block; width: 100%; height: 280px; object-fit: cover;
+      object-position: center; border-radius: 10px; background: linear-gradient(145deg,#7036a8,#192b62);
+    }
+    .poster-fallback {
+      height: 280px; border-radius: 10px; display: grid; place-items: center;
+      padding: 15px; font-size: 25px; font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(145deg,#7036a8,#192b62);
+    }
+    .card h3 { color: #e0c4ff; margin: 15px 0 6px; }
+    .card p { color: var(--muted); margin: 7px 0 14px; }
+    .card .watch-btn { width: 100%; }
+    .episodes {
+      display: none; text-align: left; margin-top: 12px; padding: 12px;
+      border-radius: 10px; background: rgba(8,6,15,.55); border: 1px solid var(--line);
+    }
+    .episodes.open { display: block; }
+    .episodes strong { display: block; color: #dfc3ff; margin-bottom: 9px; }
+    .episode-link {
+      display: block; padding: 9px 10px; margin: 6px 0; border-radius: 7px;
+      text-decoration: none; background: #302342; color: #f7edff; font-size: 14px;
+    }
+    .episode-link:hover { background: #58347b; }
+    .video-section, .about {
+      margin: 26px 0; padding: 22px; border: 1px solid var(--line);
+      border-radius: 16px; background: rgba(31,22,47,.8); text-align: center;
+    }
+    .video-section p, .about p { color: var(--muted); line-height: 1.7; }
+    .video-input { width: min(100%, 520px); padding: 12px; border-radius: 8px; border: 0; margin: 7px; }
+    .video-frame { display: none; width: 100%; max-width: 850px; aspect-ratio: 16/9; margin: 18px auto 0; border: 0; border-radius: 12px; background: #000; }
+    footer { text-align: center; padding: 25px 15px; background: #1b1229; color: #cbbddd; border-top: 1px solid var(--line); }
+    .empty-message { display: none; text-align: center; color: var(--muted); padding: 20px; }
+    @media (max-width: 560px) {
+      nav { gap: 2px; }
+      nav a { padding: 9px 10px; font-size: 13px; }
+      .hero { padding: 48px 16px; }
+      main { padding-inline: 13px; }
+      .anime-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .card { padding: 8px; }
+      .poster-img, .poster-fallback { height: 190px; }
+      .card h3 { font-size: 16px; }
+      .card p { font-size: 13px; }
+      .card .watch-btn { padding: 10px 7px; font-size: 12px; }
+    }
+    @media (max-width: 360px) { .anime-container { grid-template-columns: 1fr; } .poster-img, .poster-fallback { height: 250px; } }
+  </style>
 </head>
-
 <body>
+  <header class="site-header" id="home">
+    <h1 class="brand">TOP WORLD ANIME</h1>
+    <p class="tagline">Your Ultimate Anime World</p>
+  </header>
 
-<header>
-<h1>TOP WORLD ANIME</h1>
-<p>Your Ultimate Anime World</p>
-</header>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a><a href="#anime">Anime</a><a href="#videos">Videos</a><a href="#about">About</a>
+  </nav>
 
-<nav>
-<a href="#">Home</a>
-<a href="#anime">Anime</a>
-<a href="#videos">Videos</a>
-<a href="#about">About</a>
-</nav>
+  <section class="hero">
+    <h2>Welcome to Anime World!</h2>
+    <p>اپنے پسندیدہ Anime تلاش کریں، categories دیکھیں اور episodes کے لیے YouTube پر جائیں۔</p>
+    <a class="primary-link" href="#anime">Explore Anime</a>
+  </section>
 
-<section class="hero">
-<h2>Welcome to Anime World!</h2>
-<p>Discover amazing anime and enjoy your favorite videos.</p>
-</section>
+  <main>
+    <div class="search-area">
+      <input type="search" id="search" placeholder="Search anime..." aria-label="Search anime">
+    </div>
 
-<div class="search">
-<input type="text" id="search"
-placeholder="Search Anime..."
-oninput="searchAnime()">
-</div>
+    <section id="anime">
+      <h2 class="section-title">Popular Anime</h2>
+      <div class="filters" aria-label="Anime categories">
+        <button class="active" type="button" data-category="all">All</button>
+        <button type="button" data-category="Action">Action</button>
+        <button type="button" data-category="Adventure">Adventure</button>
+        <button type="button" data-category="Fantasy">Fantasy</button>
+      </div>
 
-<h2 class="section-title" id="anime">
-Popular Anime
-</h2>
+      <div class="anime-container" id="animeList">
+        <article class="card" data-name="naruto" data-category="Action Adventure">
+          <img class="poster-img" src="naruto.jpg.png" alt="Naruto poster"
+               onerror="this.outerHTML='<div class=&quot;poster-fallback&quot;>NARUTO</div>'">
+          <h3>Naruto</h3><p>Action &amp; Adventure</p>
+          <button class="watch-btn" type="button" onclick="toggleEpisodes(this, 'Naruto')">Watch Episodes</button>
+          <div class="episodes"></div>
+        </article>
 
-<section class="anime-container">
+        <article class="card" data-name="one piece" data-category="Adventure Action">
+          <img class="poster-img" src="onepiece.jpg.png" alt="One Piece poster"
+               onerror="this.outerHTML='<div class=&quot;poster-fallback&quot;>ONE PIECE</div>'">
+          <h3>One Piece</h3><p>Adventure</p>
+          <button class="watch-btn" type="button" onclick="toggleEpisodes(this, 'One Piece')">Watch Episodes</button>
+          <div class="episodes"></div>
+        </article>
 
-<div class="card">
-<img class="poster-img" src="naruto.jpg.png" alt="Naruto">
-<h3>Naruto</h3>
-<p>Action & Adventure</p>
-<button onclick="showVideo()">Watch Video</button>
-</div>
+        <article class="card" data-name="demon slayer" data-category="Fantasy Action">
+          <img class="poster-img" src="demonslayer.jpg.png" alt="Demon Slayer poster"
+               onerror="this.outerHTML='<div class=&quot;poster-fallback&quot;>DEMON SLAYER</div>'">
+          <h3>Demon Slayer</h3><p>Fantasy &amp; Action</p>
+          <button class="watch-btn" type="button" onclick="toggleEpisodes(this, 'Demon Slayer')">Watch Episodes</button>
+          <div class="episodes"></div>
+        </article>
 
-<div class="card">
-<img class="poster-img" src="onepiece.jpg.png" alt="One Piece">
-<h3>One Piece</h3>
-<p>Adventure</p>
-<button onclick="showVideo()">Watch Video</button>
-</div>
+        <article class="card" data-name="dragon ball" data-category="Action Fantasy">
+          <img class="poster-img" src="dragonball.jpg.png" alt="Dragon Ball poster"
+               onerror="this.outerHTML='<div class=&quot;poster-fallback&quot;>DRAGON BALL</div>'">
+          <h3>Dragon Ball</h3><p>Action</p>
+          <button class="watch-btn" type="button" onclick="toggleEpisodes(this, 'Dragon Ball')">Watch Episodes</button>
+          <div class="episodes"></div>
+        </article>
+      </div>
+      <p class="empty-message" id="emptyMessage">کوئی Anime نہیں ملا۔ دوسرا نام تلاش کریں۔</p>
+    </section>
 
-<div class="card">
-<img class="poster-img" src="demonslayer.jpg.png" alt="Demon Slayer">
-<h3>Demon Slayer</h3>
-<p>Fantasy & Action</p>
-<button onclick="showVideo()">Watch Video</button>
-</div>
+    <section class="video-section" id="videos">
+      <h2 class="section-title">اپنی YouTube ویڈیو چلائیں</h2>
+      <p>اپنی ویڈیو کا YouTube لنک نیچے پیسٹ کریں۔ صرف اپنی یا اجازت یافتہ ویڈیو استعمال کریں۔</p>
+      <input class="video-input" id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      <button type="button" onclick="playYouTube()">Play Video</button>
+      <iframe class="video-frame" id="videoFrame" title="YouTube video player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+      <p id="videoError" role="status"></p>
+    </section>
 
-<div class="card">
-<img class="poster-img" src="dragonball.jpg.png" alt="Dragon Ball">
-<h3>Dragon Ball</h3>
-<p>Action</p>
-<button onclick="showVideo()">Watch Video</button>
-</div>
+    <section class="about" id="about">
+      <h2 class="section-title">About Top World Anime</h2>
+      <p>Top World Anime anime fans کے لیے ایک سادہ جگہ ہے جہاں آپ پسندیدہ سیریز تلاش کر سکتے ہیں۔</p>
+    </section>
+  </main>
 
-</section>
+  <footer>
+    <strong>TOP WORLD ANIME</strong>
+    <p>© 2026 Top World Anime</p>
+  </footer>
 
-<section id="videos">
-<h2 class="section-title">Featured YouTube Video</h2>
-<div class="video" id="player">
-<p style="text-align:center">
-اپنی اجازت یافتہ YouTube ویڈیو یہاں شامل کریں۔
-</p>
-</div>
-</section>
+  <script>
+    const searchInput = document.getElementById('search');
+    const cards = [...document.querySelectorAll('.card')];
+    let activeCategory = 'all';
 
-<section id="about" style="text-align:center;padding:25px">
-<h2>About Top World Anime</h2>
-<p>Welcome to the world of anime lovers!</p>
-</section>
+    function filterAnime() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const matchesName = card.dataset.name.includes(query);
+        const categories = card.dataset.category.split(' ');
+        const matchesCategory = activeCategory === 'all' || categories.includes(activeCategory);
+        const show = matchesName && matchesCategory;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      document.getElementById('emptyMessage').style.display = visibleCount ? 'none' : 'block';
+    }
+    searchInput.addEventListener('input', filterAnime);
 
-<footer>
-<p>TOP WORLD ANIME</p>
-<p>© 2026 All Rights Reserved</p>
-</footer>
+    document.querySelectorAll('.filters button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        activeCategory = button.dataset.category;
+        filterAnime();
+      });
+    });
 
-<script>
-function searchAnime() {
-  let input = document.getElementById("search")
-    .value.toLowerCase();
+    function toggleEpisodes(button, animeName) {
+      const panel = button.nextElementSibling;
+      const isOpen = panel.classList.toggle('open');
+      if (!isOpen) return;
+      panel.innerHTML = '';
+      const heading = document.createElement('strong');
+      heading.textContent = animeName + ' — episodes';
+      panel.appendChild(heading);
+      for (let episode = 1; episode <= 5; episode++) {
+        const link = document.createElement('a');
+        link.className = 'episode-link';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.href = 'https://www.youtube.com/results?search_query=' +
+          encodeURIComponent(animeName + ' episode ' + episode + ' official');
+        link.textContent = 'Episode ' + episode + ' — YouTube پر تلاش کریں';
+        panel.appendChild(link);
+      }
+      const note = document.createElement('small');
+      note.textContent = 'یہ لنکس YouTube search کھولتے ہیں؛ دستیابی اور قانونی اجازت ویڈیو کے مالک پر منحصر ہے۔';
+      note.style.color = '#c2b6d4';
+      panel.appendChild(note);
+    }
 
-  let cards = document.querySelectorAll(".card");
-
-  cards.forEach(card => {
-    let name = card.querySelector("h3")
-      .innerText.toLowerCase();
-
-    card.style.display =
-      name.includes(input) ? "block" : "none";
-  });
-}
-
-function showVideo() {
-  document.getElementById("player").innerHTML =
-    '<p style="text-align:center">اپنی YouTube ویڈیو کا لنک شامل کریں۔</p>';
-
-  document.getElementById("videos")
-    .scrollIntoView({behavior:"smooth"});
-}
-</script>
-
+    function playYouTube() {
+      const input = document.getElementById('youtubeUrl').value.trim();
+      const frame = document.getElementById('videoFrame');
+      const error = document.getElementById('videoError');
+      error.textContent = '';
+      let videoId = '';
+      try {
+        const url = new URL(input);
+        if (url.hostname === 'youtu.be') videoId = url.pathname.slice(1);
+        if (url.hostname.endsWith('youtube.com')) {
+          videoId = url.searchParams.get('v') || '';
+          if (!videoId && url.pathname.startsWith('/embed/')) videoId = url.pathname.split('/')[2];
+        }
+      } catch (_) {}
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+        frame.style.display = 'none';
+        frame.src = '';
+        error.textContent = 'درست YouTube ویڈیو لنک درج کریں۔';
+        return;
+      }
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId;
+      frame.style.display = 'block';
+      frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
 </body>
 </html>
