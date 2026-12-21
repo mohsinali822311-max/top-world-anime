@@ -15,6 +15,7 @@
       --text: #f7f2ff;
       --muted: #c2b6d4;
       --line: rgba(255,255,255,.10);
+      --success: #4ade80;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -31,9 +32,10 @@
     }
     .brand { margin: 0; color: #d3a5ff; font-size: clamp(27px, 5vw, 42px); letter-spacing: 1.5px; }
     .tagline { margin: 9px 0 0; color: #e8dafa; }
+    
     nav {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
-      padding: 13px 10px; background: rgba(39,27,58,.95);
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 13px 15px; background: rgba(39,27,58,.95);
       position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -42,18 +44,30 @@
       color: #eee2ff; font-size: 14px; transition: .2s;
     }
     nav a:hover { background: #7040a5; }
+    
+    .auth-nav { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+    .auth-btn {
+      padding: 8px 14px; font-size: 13px; border-radius: 20px;
+      border: 1px solid #9e6bd2; background: rgba(163, 79, 255, 0.2);
+      color: #fff; cursor: pointer; transition: .2s;
+    }
+    .auth-btn:hover { background: #864bd0; }
+    .user-badge { font-size: 13px; color: #dfc3ff; font-weight: bold; }
+
     .hero {
       text-align: center; padding: 68px 18px 58px;
       background: linear-gradient(120deg, rgba(63,25,103,.8), rgba(16,24,49,.92));
     }
     .hero h2 { margin: 0 0 12px; color: #ddb7ff; font-size: clamp(27px, 5vw, 40px); }
-    .hero p { margin: 0 auto 22px; max-width: 650px; color: #eee6f8; line-height: 1.7; }
+    .hero p { margin: 0 auto 22px; max-width: 650px; color: #eee6f8; line-height: 1.7; direction: rtl; }
+    
     .primary-link, button {
       display: inline-block; border: 0; border-radius: 9px; padding: 11px 17px;
       background: linear-gradient(135deg, #a34fff, #7138c6); color: white;
       font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, filter .2s;
     }
     button:hover, .primary-link:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    
     main { width: min(1160px, 100%); margin: auto; padding: 0 18px 35px; }
     .search-area { text-align: center; padding: 28px 10px 12px; }
     .search-area input {
@@ -62,12 +76,14 @@
     }
     .search-area input:focus { box-shadow: 0 0 0 4px rgba(166,107,255,.22); }
     .section-title { text-align: center; color: #d6aaff; margin: 28px 0 18px; font-size: 27px; }
+    
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 0 0 22px; }
     .filters button { background: #302342; border: 1px solid #5c4676; padding: 9px 15px; }
     .filters button.active { background: #864bd0; border-color: #c69aff; }
+    
     .anime-container {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px; padding: 4px 0 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px; padding: 4px 0 20px; align-items: start;
     }
     .card {
       overflow: hidden; background: linear-gradient(160deg, #2a1d3e, #171222);
@@ -88,29 +104,71 @@
     .card h3 { color: #e0c4ff; margin: 15px 0 6px; }
     .card p { color: var(--muted); margin: 7px 0 14px; }
     .card .watch-btn { width: 100%; }
+
+    /* Episodes Styling & RTL Fix */
     .episodes {
-      display: none; text-align: left; margin-top: 12px; padding: 12px;
-      border-radius: 10px; background: rgba(8,6,15,.55); border: 1px solid var(--line);
+      display: none; direction: rtl; text-align: right; margin-top: 12px; padding: 12px;
+      border-radius: 10px; background: rgba(8,6,15,.65); border: 1px solid var(--line);
     }
     .episodes.open { display: block; }
-    .episodes strong { display: block; color: #dfc3ff; margin-bottom: 9px; }
-    .episode-link {
-      display: block; padding: 9px 10px; margin: 6px 0; border-radius: 7px;
-      text-decoration: none; background: #302342; color: #f7edff; font-size: 14px;
+    .episodes strong { display: block; color: #dfc3ff; margin-bottom: 10px; text-align: center; direction: ltr; }
+    .ep-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #302342; border-radius: 8px; padding: 6px 8px; margin: 6px 0;
     }
-    .episode-link:hover { background: #58347b; }
+    .ep-link {
+      text-decoration: none; color: #f7edff; font-size: 13px; flex: 1;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ep-link:hover { color: #ee8bff; }
+    .ep-check {
+      background: rgba(255,255,255,0.1); border: 1px solid #5c4676;
+      color: #fff; font-size: 11px; padding: 4px 7px; border-radius: 6px; cursor: pointer;
+    }
+    .ep-check.watched { background: #166534; border-color: var(--success); color: #dcfce7; }
+    .episodes small { display: block; margin-top: 10px; color: var(--muted); line-height: 1.5; font-size: 11px; }
+
     .video-section, .about {
       margin: 26px 0; padding: 22px; border: 1px solid var(--line);
-      border-radius: 16px; background: rgba(31,22,47,.8); text-align: center;
+      border-radius: 16px; background: rgba(31,22,47,.8); text-align: center; direction: rtl;
     }
     .video-section p, .about p { color: var(--muted); line-height: 1.7; }
-    .video-input { width: min(100%, 520px); padding: 12px; border-radius: 8px; border: 0; margin: 7px; }
+    .video-input { width: min(100%, 520px); padding: 12px; border-radius: 8px; border: 0; margin: 7px; direction: ltr; }
     .video-frame { display: none; width: 100%; max-width: 850px; aspect-ratio: 16/9; margin: 18px auto 0; border: 0; border-radius: 12px; background: #000; }
+    
+    /* Auth Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(5px); z-index: 100; place-items: center; padding: 15px;
+    }
+    .modal-overlay.open { display: grid; }
+    .modal-box {
+      width: min(100%, 400px); background: var(--panel); border: 1px solid #7040a5;
+      border-radius: 18px; padding: 24px; text-align: right; direction: rtl; position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .modal-close {
+      position: absolute; top: 14px; left: 16px; background: transparent;
+      color: var(--muted); font-size: 20px; padding: 2px 8px;
+    }
+    .modal-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .modal-tabs button { flex: 1; background: #302342; padding: 10px; font-size: 14px; }
+    .modal-tabs button.active { background: #864bd0; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; margin-bottom: 6px; font-size: 13px; color: #dfc3ff; }
+    .form-group input {
+      width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #57436f;
+      background: #0d0917; color: #fff; font-size: 14px; direction: ltr; text-align: left;
+    }
+    .auth-msg { font-size: 13px; margin: 10px 0 0; text-align: center; min-height: 18px; }
+
     footer { text-align: center; padding: 25px 15px; background: #1b1229; color: #cbbddd; border-top: 1px solid var(--line); }
-    .empty-message { display: none; text-align: center; color: var(--muted); padding: 20px; }
+    .empty-message { display: none; text-align: center; color: var(--muted); padding: 20px; direction: rtl; }
+
     @media (max-width: 560px) {
-      nav { gap: 2px; }
-      nav a { padding: 9px 10px; font-size: 13px; }
+      nav { gap: 4px; }
+      nav a { padding: 7px 10px; font-size: 13px; }
+      .auth-nav { margin-left: 0; width: 100%; justify-content: center; margin-top: 6px; }
       .hero { padding: 48px 16px; }
       main { padding-inline: 13px; }
       .anime-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
@@ -130,12 +188,18 @@
   </header>
 
   <nav aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#anime">Anime</a><a href="#videos">Videos</a><a href="#about">About</a>
+    <a href="#home">Home</a>
+    <a href="#anime">Anime</a>
+    <a href="#videos">Videos</a>
+    <a href="#about">About</a>
+    <div class="auth-nav" id="authNav">
+      <button type="button" class="auth-btn" onclick="openAuthModal('login')">Login / Signup</button>
+    </div>
   </nav>
 
   <section class="hero">
     <h2>Welcome to Anime World!</h2>
-    <p>اپنے پسندیدہ Anime تلاش کریں، categories دیکھیں اور episodes کے لیے YouTube پر جائیں۔</p>
+    <p>اپنے پسندیدہ Anime تلاش کریں، categories دیکھیں، اکاؤنٹ بنائیں اور دیکھی گئی episodes کو محفوظ کریں۔</p>
     <a class="primary-link" href="#anime">Explore Anime</a>
   </section>
 
@@ -206,6 +270,34 @@
     </section>
   </main>
 
+  <!-- Login / Signup Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeAuthModal()">×</button>
+      <div class="modal-tabs">
+        <button type="button" id="tabLogin" class="active" onclick="switchAuthTab('login')">لاگ ان (Login)</button>
+        <button type="button" id="tabSignup" onclick="switchAuthTab('signup')">نیا اکاؤنٹ (Signup)</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <div class="form-group" id="nameGroup" style="display: none;">
+          <label for="authName">آپ کا نام</label>
+          <input type="text" id="authName" placeholder="Ali Khan">
+        </div>
+        <div class="form-group">
+          <label for="authEmail">ای میل (Email)</label>
+          <input type="email" id="authEmail" required placeholder="example@gmail.com">
+        </div>
+        <div class="form-group">
+          <label for="authPassword">پاس ورڈ (Password)</label>
+          <input type="password" id="authPassword" required placeholder="******" minlength="4">
+        </div>
+        <button type="submit" style="width: 100%;" id="authSubmitBtn">لاگ ان کریں</button>
+        <p class="auth-msg" id="authMsg"></p>
+      </form>
+    </div>
+  </div>
+
   <footer>
     <strong>TOP WORLD ANIME</strong>
     <p>© 2026 Top World Anime</p>
@@ -216,6 +308,7 @@
     const cards = [...document.querySelectorAll('.card')];
     let activeCategory = 'all';
 
+    // --- Search & Filter ---
     function filterAnime() {
       const query = searchInput.value.trim().toLowerCase();
       let visibleCount = 0;
@@ -240,30 +333,161 @@
       });
     });
 
+    // --- Login / Signup Logic (LocalStorage) ---
+    let authMode = 'login';
+    const authModal = document.getElementById('authModal');
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem('twa_users') || '[]');
+    }
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem('twa_current_user') || 'null');
+    }
+
+    function updateAuthUI() {
+      const nav = document.getElementById('authNav');
+      const user = getCurrentUser();
+      if (user) {
+        nav.innerHTML = `
+          <span class="user-badge">خوش آمدید، ${user.name}</span>
+          <button type="button" class="auth-btn" onclick="logout()">Logout</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button type="button" class="auth-btn" onclick="openAuthModal('login')">Login / Signup</button>
+        `;
+      }
+    }
+
+    function openAuthModal(mode = 'login') {
+      authModal.classList.add('open');
+      switchAuthTab(mode);
+    }
+    function closeAuthModal() {
+      authModal.classList.remove('open');
+      document.getElementById('authMsg').textContent = '';
+    }
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('nameGroup').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('authName').required = (mode === 'signup');
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'لاگ ان کریں' : 'اکاؤنٹ بنائیں';
+      document.getElementById('authMsg').textContent = '';
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const name = document.getElementById('authName').value.trim();
+      const msg = document.getElementById('authMsg');
+      const users = getUsers();
+
+      if (authMode === 'signup') {
+        if (users.some(u => u.email === email)) {
+          msg.style.color = '#f87171';
+          msg.textContent = 'یہ ای میل پہلے سے رجسٹرڈ ہے۔';
+          return;
+        }
+        const newUser = { name, email, password };
+        users.push(newUser);
+        localStorage.setItem('twa_users', JSON.stringify(users));
+        localStorage.setItem('twa_current_user', JSON.stringify({ name, email }));
+        msg.style.color = '#4ade80';
+        msg.textContent = 'اکاؤنٹ بن گیا!';
+        setTimeout(() => { closeAuthModal(); updateAuthUI(); }, 700);
+      } else {
+        const found = users.find(u => u.email === email && u.password === password);
+        if (!found) {
+          msg.style.color = '#f87171';
+          msg.textContent = 'ای میل یا پاس ورڈ غلط ہے۔';
+          return;
+        }
+        localStorage.setItem('twa_current_user', JSON.stringify({ name: found.name, email: found.email }));
+        msg.style.color = '#4ade80';
+        msg.textContent = 'لاگ ان کامیاب!';
+        setTimeout(() => { closeAuthModal(); updateAuthUI(); }, 600);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('twa_current_user');
+      updateAuthUI();
+    }
+
+    // --- Improved Episodes Toggle & Watched Tracking ---
+    function getWatchedKey() {
+      const user = getCurrentUser();
+      return user ? `twa_watched_${user.email}` : 'twa_watched_guest';
+    }
+    function getWatchedList() {
+      return JSON.parse(localStorage.getItem(getWatchedKey()) || '[]');
+    }
+    function toggleWatched(btn, epId) {
+      let list = getWatchedList();
+      if (list.includes(epId)) {
+        list = list.filter(id => id !== epId);
+        btn.classList.remove('watched');
+        btn.textContent = 'دیکھی؟';
+      } else {
+        list.push(epId);
+        btn.classList.add('watched');
+        btn.textContent = '✓ دیکھی';
+      }
+      localStorage.setItem(getWatchedKey(), JSON.stringify(list));
+    }
+
     function toggleEpisodes(button, animeName) {
       const panel = button.nextElementSibling;
-      const isOpen = panel.classList.toggle('open');
-      if (!isOpen) return;
+      const wasOpen = panel.classList.contains('open');
+
+      // باقی تمام کھلے ہوئے ایپیسوڈ پینلز بند کریں
+      document.querySelectorAll('.episodes.open').forEach(p => p.classList.remove('open'));
+      if (wasOpen) return;
+
+      panel.classList.add('open');
       panel.innerHTML = '';
+
       const heading = document.createElement('strong');
-      heading.textContent = animeName + ' — episodes';
+      heading.textContent = animeName + ' — Episodes';
       panel.appendChild(heading);
+
+      const watchedList = getWatchedList();
+
       for (let episode = 1; episode <= 5; episode++) {
+        const epId = `${animeName}-ep${episode}`;
+        const isWatched = watchedList.includes(epId);
+
+        const row = document.createElement('div');
+        row.className = 'ep-row';
+
         const link = document.createElement('a');
-        link.className = 'episode-link';
+        link.className = 'ep-link';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.href = 'https://www.youtube.com/results?search_query=' +
           encodeURIComponent(animeName + ' episode ' + episode + ' official');
-        link.textContent = 'Episode ' + episode + ' — YouTube پر تلاش کریں';
-        panel.appendChild(link);
+        link.textContent = `▶ قسط ${episode} (YouTube پر دیکھیں)`;
+
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'ep-check' + (isWatched ? ' watched' : '');
+        checkBtn.textContent = isWatched ? '✓ دیکھی' : 'دیکھی؟';
+        checkBtn.onclick = () => toggleWatched(checkBtn, epId);
+
+        row.appendChild(link);
+        row.appendChild(checkBtn);
+        panel.appendChild(row);
       }
+
       const note = document.createElement('small');
-      note.textContent = 'یہ لنکس YouTube search کھولتے ہیں؛ دستیابی اور قانونی اجازت ویڈیو کے مالک پر منحصر ہے۔';
-      note.style.color = '#c2b6d4';
+      note.textContent = 'یہ لنکس YouTube تلاش کھولتے ہیں؛ دستیابی اور قانونی اجازت ویڈیو کے مالک پر منحصر ہے۔';
       panel.appendChild(note);
     }
 
+    // --- YouTube Embed Player ---
     function playYouTube() {
       const input = document.getElementById('youtubeUrl').value.trim();
       const frame = document.getElementById('videoFrame');
@@ -288,6 +512,9 @@
       frame.style.display = 'block';
       frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    // ابتدائی UI سیٹ اپ
+    updateAuthUI();
   </script>
 </body>
 </html>
