@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top World Anime</title>
+<style>
+body {
+  margin: 0;
+  background: #100d20;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #21153c;
+  padding: 22px;
+  text-align: center;
+}
+header h1 {
+  color: #b58aff;
+}
+nav {
+  text-align: center;
+  padding: 15px;
+  background: #30204d;
+}
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+.hero {
+  text-align: center;
+  padding: 55px 15px;
+}
+.hero h2 {
+  font-size: 32px;
+  color: #c4a0ff;
+}
+.anime {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+.card {
+  background: #241b38;
+  width: 220px;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+button {
+  background: #8955dd;
+  color: white;
+  border: 0;
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>TOP WORLD ANIME</h1>
+<p>Your Anime World</p>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#anime">Anime</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+<h2>Welcome to Anime World!</h2>
+<p>Discover your favorite anime videos and stories.</p>
+</section>
+
+<h2 style="text-align:center">Popular Anime</h2>
+
+<section class="anime" id="anime">
+<div class="card">
+<img src="https://placehold.co/300x400/30204d/ffffff?text=Anime+1">
+<h3>Anime One</h3>
+<p>Watch amazing anime videos.</p>
+<button>Watch Now</button>
+</div>
+
+<div class="card">
+<img src="https://placehold.co/300x400/30204d/ffffff?text=Anime+2">
+<h3>Anime Two</h3>
+<p>Explore new anime stories.</p>
+<button>Watch Now</button>
+</div>
+
+<div class="card">
+<img src="https://placehold.co/300x400/30204d/ffffff?text=Anime+3">
+<h3>Anime Three</h3>
+<p>Enjoy your anime world.</p>
+<button>Watch Now</button>
+</div>
+</section>
+
+<section id="about" style="text-align:center;padding:30px">
+<h2>About Us</h2>
+<p>Welcome to Top World Anime!</p>
+</section>
+
+<footer id="contact">
+<p>Contact: your@email.com</p>
+<p>© 2026 Top World Anime</p>
+</footer>
+
+</body>
+</html>
